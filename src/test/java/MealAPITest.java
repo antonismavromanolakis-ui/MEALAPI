@@ -22,18 +22,19 @@ public class MealAPITest {
 		List<Recipe> results = api.searchRecipes("pizza");
 
 		assertNotNull(results, "Η λίστα δεν πρέπει να είναι null");
-		assertFalse(results.isEmpty(), "Πρέπει να επιστραφούν αποτελέσματα για τη λέξη 'pizza'");
+		assertFalse(results.isEmpty(), "Αναμένουμε τα αποτελέσματα για 'pizza'");
+	
 	}
 
 	@Test
 	public void testGetRandomRecipeReturnsCompleteData() throws Exception {
-		// 1. Act: Καλούμε τη μέθοδο για τυχαίο γεύμα
+		// Καλούμε τη μέθοδο για τυχαίο γεύμα
 		Recipe randomRecipe = api.getRandomRecipe();
 
-		// 2. Assert: Βασικοί έλεγχοι οντότητας
+		// Βασικοί έλεγχοι οντότητας
 		assertNotNull(randomRecipe, "Το τυχαίο γεύμα δεν πρέπει να είναι null");
 
-		// 3. Έλεγχος βασικών πληροφοριών (Validation of Fields)
+		// Έλεγχος βασικών πληροφοριών 
 		assertNotNull(randomRecipe.getTitle(), "Το όνομα του γεύματος λείπει");
 		assertFalse(randomRecipe.getTitle().isEmpty(), "Το όνομα δεν πρέπει να είναι κενό");
 
@@ -41,7 +42,7 @@ public class MealAPITest {
 
 		// Έλεγχος αν υπάρχουν οδηγίες μαγειρικής
 		assertNotNull(randomRecipe.getInstructions(), "Οι οδηγίες λείπουν");
-		assertTrue(randomRecipe.getInstructions().length() > 10, "Οι οδηγίες φαίνονται πολύ σύντομες ή ελλιπείς");
+		assertTrue(randomRecipe.getInstructions().length() > 10, "Οι οδηγίες είναι ελλιπείς");
 
 		// Εκτύπωση για επιβεβαίωση στην κονσόλα
 		System.out.println("Τυχαίο γεύμα που βρέθηκε: " + randomRecipe.getTitle());
@@ -49,10 +50,10 @@ public class MealAPITest {
 
 	@Test
 	public void testSearchRecipesWithSpaces1() throws Exception {
-		// Arrange: Αναζήτηση με κενό, που δοκιμάζει το url.replace(" ", "%20")
+		// Αναζήτηση με κενό, που δοκιμάζει το url.replace(" ", "%20")
 		String query = "chocolate cake";
 
-		// Act & Assert
+	
 		assertDoesNotThrow(() -> {
 			List<Recipe> results = api.searchRecipes(query);
 			assertNotNull(results);
